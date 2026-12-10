@@ -410,13 +410,22 @@ def main():
     if not args.useCameraPointCloud:
         args.cameraPointCloudNames = []
     if args.episodeName == "":
-        for f in os.listdir(args.datasetDir):
-            if not f.endswith(".tar.gz"):
-                args.episodeName = f
-                print("episode name:", args.episodeName, "processing")
-                operator = Operator(args)
-                operator.process()
-                print("episode name:", args.episodeName, "done")
+        episode_names = sorted(
+            (
+                name
+                for name in os.listdir(args.datasetDir)
+                if name.startswith("episode")
+                and name.removeprefix("episode").isdigit()
+                and os.path.isdir(os.path.join(args.datasetDir, name))
+            ),
+            key=lambda name: int(name.removeprefix("episode")),
+        )
+        for episode_name in episode_names:
+            args.episodeName = episode_name
+            print("episode name:", args.episodeName, "processing")
+            operator = Operator(args)
+            operator.process()
+            print("episode name:", args.episodeName, "done")
     else:
         operator = Operator(args)
         operator.process()

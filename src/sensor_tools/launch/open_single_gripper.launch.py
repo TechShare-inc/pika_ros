@@ -18,6 +18,7 @@ def generate_launch_description():
         DeclareLaunchArgument('camera_height', default_value='480'),
         DeclareLaunchArgument('camera_width', default_value='640'),
         DeclareLaunchArgument('camera_profile', default_value='640x480x30'),
+        DeclareLaunchArgument('serial_no', default_value=''),
         DeclareLaunchArgument('fisheye_port', default_value='22'),
         DeclareLaunchArgument('serial_port', default_value='/dev/ttyUSB22'),
         DeclareLaunchArgument('joint_name', default_value='center_joint'),
@@ -31,6 +32,7 @@ def generate_launch_description():
     camera_height = LaunchConfiguration('camera_height')
     camera_width = LaunchConfiguration('camera_width')
     camera_profile = LaunchConfiguration('camera_profile')
+    serial_no = LaunchConfiguration('serial_no')
     fisheye_port = LaunchConfiguration('fisheye_port')
     serial_port = LaunchConfiguration('serial_port')
     joint_name = LaunchConfiguration('joint_name')
@@ -45,7 +47,8 @@ def generate_launch_description():
                           'rgb_camera.color_profile': camera_profile, 
                           'depth_module.color_profile': camera_profile, 
                           'depth_module.depth_profile': camera_profile,
-                          'depth_module.infra_profile': camera_profile}.items()
+                          'depth_module.infra_profile': camera_profile,
+                          'serial_no': serial_no}.items()
     )
 
     return LaunchDescription(declared_arguments+[
