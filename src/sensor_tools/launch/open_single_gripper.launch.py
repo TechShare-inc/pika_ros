@@ -25,7 +25,8 @@ def generate_launch_description():
         DeclareLaunchArgument('motor_current_limit', default_value='1000.0'),
         DeclareLaunchArgument('motor_current_redundancy', default_value='500.0'),
         DeclareLaunchArgument('mit_mode', default_value='true'),
-        DeclareLaunchArgument('ctrl_rate', default_value='50.0')
+        DeclareLaunchArgument('ctrl_rate', default_value='50.0'),
+        DeclareLaunchArgument('joint_ctrl_topic', default_value='/joint_states')
     ]
 
     camera_fps = LaunchConfiguration('camera_fps')
@@ -84,7 +85,7 @@ def generate_launch_description():
                 ('/gripper/data', '/gripper/data'),
                 ('/gripper/ctrl', '/gripper/ctrl'),
                 ('/gripper/joint_state', '/gripper/joint_state'),
-                ('/gripper/joint_state_ctrl', '/joint_states'),
+                ('/gripper/joint_state_ctrl', LaunchConfiguration('joint_ctrl_topic')),
                 ('/joint_state_info', '/joint_states_single'),
                 ('/joint_state_gripper', '/joint_states_single_gripper'),
             ],

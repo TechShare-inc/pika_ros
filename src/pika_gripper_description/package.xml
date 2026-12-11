@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>pika_gripper_description</name>
+  <version>1.0.0</version>
+  <description>Pika Gripper and PiPER with Pika Gripper robot descriptions.</description>
+  <maintainer email="TODO@email.com">Pika ROS maintainers</maintainer>
+  <license>BSD</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>piper_description</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
